@@ -2,111 +2,122 @@
 
 ## 🚀 Overview
 
-This project is a real-time Kanban board where multiple users can manage tasks collaboratively. It supports drag-and-drop, real-time updates, persistent ordering, and audit tracking.
+This project is a real-time Kanban board where multiple users can manage tasks collaboratively. It supports drag-and-drop functionality, real-time updates, persistent ordering, and audit tracking.
 
 ---
 
-## 🧠 Features
+## 🛠️ Tech Stack
 
-* Create tasks
-* Drag & Drop between columns (To Do, In Progress, Done)
-* Persistent task reordering within columns
-* Real-time synchronization using Socket.io
-* Audit trail for task movements
-* Conflict handling using version control
+### Frontend
 
----
-
-## ⚙️ Tech Stack
-
-* Frontend: Next.js (TypeScript, App Router, Tailwind CSS)
-* Backend: Node.js, Express
-* Database: MongoDB
-* Real-time: Socket.io
-
----
-
-## 🔄 Real-Time Sync
-
-Implemented using Socket.io. Any update made by one user is instantly reflected for all users without refreshing.
-
----
-
-## 🧾 Audit Trail
-
-Each task update is logged with:
-
-* Previous status
-* New status
-* User
-* Timestamp
-
----
-
-## ⚔️ Conflict Resolution
-
-Used optimistic concurrency control:
-
-* Each task contains a version field
-* If versions mismatch, update is rejected
-* Prevents data overwrite and UI flickering
-
----
-
-## 🏗️ Architecture
-
-* Clean separation between frontend and backend
-* Backend follows MVC structure
-* Frontend uses modular structure (components, hooks, services)
-
----
-
-## 🧪 Run Locally
+* Next.js (App Router)
+* Tailwind CSS
+* @hello-pangea/dnd (Drag & Drop)
 
 ### Backend
+
+* Node.js (ESM)
+* Express.js
+* MongoDB (Mongoose)
+* Socket.io (Real-time updates)
+
+---
+
+## ✨ Features
+
+* Create, update, and delete tasks
+* Drag and drop tasks between columns (To Do, In Progress, Done)
+* Persistent task ordering within columns
+* Real-time synchronization using WebSockets
+* Audit trail for task movements (who moved, from where, to where, timestamp)
+* Conflict resolution using version control strategy
+
+---
+
+## ⚙️ Architecture
+
+The application follows a clean separation of concerns:
+
+* **Client (Next.js)** handles UI and user interactions
+* **Server (Express)** handles API logic and real-time communication
+* **Database (MongoDB)** stores tasks and audit logs
+
+---
+
+## 🔄 Conflict Resolution Strategy
+
+To handle concurrent updates:
+
+* Each task includes a version/timestamp
+* Updates are processed using a "last-write-wins" approach
+* Real-time updates ensure UI consistency across clients
+* Backend validates updates before saving to prevent corruption
+
+---
+
+## 🧪 How to Run Locally
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/vishnu30jun-cyber/kanban-board.git
+cd kanban-board
+```
+
+---
+
+### 2. Setup Backend
 
 ```bash
 cd server
 npm install
-npm run dev
 ```
 
-### Frontend
+Create `.env` file:
+
+```env
+MONGO_URI=your_mongodb_url
+PORT=5000
+```
+
+Run server:
 
 ```bash
-cd client
-npm install
 npm run dev
 ```
 
 ---
 
-## 🌐 Environment Variables
+### 3. Setup Frontend
 
-### Backend (.env)
-
+```bash
+cd ../client
+npm install
 ```
-MONGO_URI=your_mongodb_connection
+
+Create `.env.local`:
+
+```env
+NEXT_PUBLIC_BACKEND_API_URL=http://localhost:5000/api
 ```
 
-### Frontend (.env.local)
+Run frontend:
 
-```
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```bash
+npm run dev
 ```
 
 ---
 
-## 🌐 Deployment
+## 🌐 Live Demo
 
-* Frontend: Vercel
-* Backend: Render / Railway
-* Database: MongoDB Atlas
+Frontend: https://kanban-board-lake-five.vercel.app
+Backend: https://kanban-board-t1wp.onrender.com
 
 ---
 
 ## 📌 Conclusion
 
-This project demonstrates real-time collaboration, efficient state management, and scalable architecture.
+This project demonstrates real-time system design, scalable architecture, and robust state management. It focuses on performance, data consistency, and user experience.
 
 ---
